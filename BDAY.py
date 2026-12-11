@@ -1,5 +1,3 @@
-"""Teddy Surprise - ASCII gift box animation.  pip install pillow ; python teddy.py
-Press SPACE to replay."""
 import math, random, time, tkinter as tk
 from PIL import Image, ImageDraw, ImageFont, ImageTk
 
@@ -37,12 +35,12 @@ def lid(d, dy):
                (330, 332 + dy), (230, 305 + dy)], fill=DPINK)
     d.line([(280, 273 + dy), (380, 298 + dy)], fill=RIB, width=14)
     d.line([(380, 273 + dy), (280, 298 + dy)], fill=RIB, width=14)
-    for s in (-1, 1):  # bow loops
+    for s in (-1, 1):
         pts = [(330, 275), (330 + s * 30, 195), (330 + s * 70, 190),
                (330 + s * 75, 235), (330, 278)]
         d.line([(x, y + dy) for x, y in pts], fill=RIB, width=20, joint="curve")
 
-def panels(d):  # opened box lying flat
+def panels(d):
     for cx, cy in ((175, 430), (485, 430), (240, 505), (420, 505)):
         d.polygon([(cx - 105, cy), (cx, cy - 40), (cx + 105, cy), (cx, cy + 40)], fill=DPINK)
         d.polygon([(cx - 60, cy), (cx, cy - 23), (cx + 60, cy), (cx, cy + 23)], fill=PINK)
@@ -59,13 +57,12 @@ def bear(d):
         oval(x, 175, 13, 14, BLACK); oval(x + 4, 170, 4, 4, CREAM)
     oval(330, 207, 19, 13, RED)
     d.arc([308, 212, 352, 242], 20, 160, fill=BLACK, width=7)
-    for x in (255, 405):  # feet
+    for x in (255, 405):  
         oval(x, 440, 56, 48, PURPLE); oval(x, 445, 36, 32, CREAM)
     d.polygon(heart(330, 342, 115), fill=RED)
-    for x in (225, 435):  # paws
+    for x in (225, 435): 
         oval(x, 325, 30, 45, PURPLE)
 
-# 5x5 pixel letters, so the message stays readable at character resolution
 LETTERS = {"H": "1000110001111111000110001",
            "A": "0111010001111111000110001",
            "P": "1111010001111101000010000",
@@ -101,7 +98,7 @@ def teddy_scene(img, d):
 TEDDY = cells(teddy_scene)
 random.seed(7)
 STARS = [(random.randrange(W), random.randrange(H), random.random() * 6) for _ in range(130)]
-# every teddy cell starts somewhere in the burst cloud
+
 BITS = [(pos, col, (random.gauss(330, 85), random.uniform(0, 380)),
          random.random(), random.choice([PINK, RIB, WHITE, (90, 200, 150), (230, 190, 90), PURPLE]))
         for pos, col in TEDDY.items()]
@@ -122,10 +119,10 @@ def frame(t):
     def show(cs):
         for (x, y), c in cs.items(): put(img, x * CW, y * CH, c)
 
-    if t < 2.8:  # gift appears, lid lifts
+    if t < 2.8: 
         dy = math.sin(t * 5) * 4 - 25 * clamp((t - 2.0) / 0.8)
         show(cells(lambda i, d: (box(d), lid(d, dy))))
-    elif t < 3.7:  # lid flies off
+    elif t < 3.7: 
         p = (t - 2.8) / 0.9
         def opening(i, d):
             box(d)
@@ -138,7 +135,7 @@ def frame(t):
     elif t < 4.4:
         show(cells(lambda i, d: box(d) if t < 4.0 else panels(d)))
 
-    if 3.3 <= t < 6.4:  # burst, then particles settle into the teddy
+    if 3.3 <= t < 6.4:  
         grow = clamp((t - 3.3) / 0.9)
         for (cx, cy), col, (sx, sy), delay, spark in BITS:
             tx, ty = cx * CW, cy * CH
@@ -153,7 +150,7 @@ def frame(t):
     elif t >= 6.4:
         show(TEDDY)
 
-    if t >= 4.4:  # confetti
+    if t >= 4.4: 
         rnd = random.Random(3)
         for _ in range(220):
             x, y, s = rnd.randrange(W), rnd.randrange(H), rnd.uniform(15, 60)
